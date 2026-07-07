@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 1 Non-Residential Discovery Camp — ACS (Independent)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2E6B;
+    --navy-deep:#081F49;
+    --white:#FFFFFF;
+    --bg-soft:#F8F9FA;
+    --gold:#C7A04B;
+    --gold-soft:#E4D2A6;
+    --text:#333333;
+    --text-muted:#6B7280;
+    --max:1180px;
+    --pad:clamp(24px,5vw,72px);
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:var(--white);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    color:var(--navy);
+    margin:0;
+    line-height:1.25;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--gold);
+  }
+  .divider-gold{width:56px;height:3px;background:var(--gold);margin:18px 0 0;}
+
+  /* ---------- Scroll progress ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:9999;width:0%;transition:width .1s linear;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:1000;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #ECECEC;
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{box-shadow:0 4px 24px rgba(11,46,107,.08);}
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;padding:14px var(--pad);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .crest{width:40px;height:40px;flex-shrink:0;}
+  .brand-text{font-family:'Poppins',sans-serif;font-weight:600;font-size:.92rem;color:var(--navy);line-height:1.2;}
+  .brand-text span{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:.66rem;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;margin-top:2px;}
+  nav.primary-nav{display:flex;gap:34px;}
+  nav.primary-nav a{
+    font-family:'Inter',sans-serif;font-weight:500;font-size:.86rem;color:var(--text);
+    position:relative;padding:6px 0;
+  }
+  nav.primary-nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);
+    transition:width .25s ease;
+  }
+  nav.primary-nav a:hover::after{width:100%;}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{width:24px;height:2px;background:var(--navy);display:block;transition:.3s;}
+  .mobile-nav{
+    display:none;position:fixed;top:69px;left:0;right:0;bottom:0;background:var(--white);
+    z-index:999;padding:32px var(--pad);flex-direction:column;gap:8px;overflow-y:auto;
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:500;color:var(--navy);padding:14px 0;border-bottom:1px solid #F0F0F0;}
+
+  @media (max-width:920px){
+    nav.primary-nav{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 100%);
+    color:var(--white);overflow:hidden;padding:96px var(--pad) 120px;
+  }
+  .hero-pattern{
+    position:absolute;inset:0;opacity:.14;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(45deg,transparent,transparent 38px,rgba(199,160,75,.5) 38px,rgba(199,160,75,.5) 39px),
+      repeating-linear-gradient(-45deg,transparent,transparent 38px,rgba(255,255,255,.25) 38px,rgba(255,255,255,.25) 39px);
+  }
+  .hero-inner{position:relative;max-width:var(--max);margin:0 auto;}
+  .breadcrumb{font-size:.82rem;color:var(--gold-soft);font-weight:500;letter-spacing:.02em;}
+  .breadcrumb span{margin:0 8px;opacity:.5;}
+  .hero h1{
+    color:var(--white);font-size:clamp(2.2rem,5vw,3.6rem);margin-top:22px;max-width:820px;
+    font-weight:600;letter-spacing:-.01em;
+  }
+  .hero-subtitle{margin-top:22px;font-size:1.15rem;color:var(--gold-soft);font-family:'Poppins',sans-serif;font-weight:500;}
+  .hero-tagline{margin-top:16px;font-size:1.05rem;color:rgba(255,255,255,.82);max-width:560px;font-style:italic;}
+
+  /* ---------- Layout with sidebar ---------- */
+  .layout{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:flex;gap:64px;align-items:flex-start;}
+  .sidebar{
+    width:264px;flex-shrink:0;position:sticky;top:96px;padding:48px 0;
+    border-right:1px solid #ECECEC;
+  }
+  .sidebar-title{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:18px;}
+  .sidebar ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
+  .sidebar a{
+    display:block;padding:9px 0 9px 16px;font-size:.87rem;color:var(--text-muted);
+    border-left:2px solid transparent;transition:.2s;
+  }
+  .sidebar a:hover{color:var(--navy);}
+  .sidebar a.active{color:var(--navy);border-left-color:var(--gold);font-weight:600;}
+  .main-col{flex:1;min-width:0;padding:64px 0 40px;}
+  @media (max-width:980px){
+    .sidebar{display:none;}
+    .layout{padding:0;}
+    .main-col{padding:48px var(--pad) 20px;}
+  }
+
+  /* ---------- Section basics ---------- */
+  .section{padding:74px 0;border-top:1px solid #F0F0F0;}
+  .section:first-child{border-top:none;padding-top:0;}
+  .section h2{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .section .lede{font-size:1rem;color:var(--text-muted);margin-top:8px;font-family:'Poppins',sans-serif;font-weight:500;}
+  .section .body-text{margin-top:26px;max-width:640px;color:var(--text);font-size:1rem;}
+  .section .body-text p + p{margin-top:16px;}
+  .section ul.plain{margin:18px 0 0;padding:0;list-style:none;max-width:640px;}
+  .section ul.plain li{
+    padding:9px 0 9px 20px;position:relative;color:var(--text);border-bottom:1px solid #F2F2F2;
+  }
+  .section ul.plain li::before{content:'—';position:absolute;left:0;color:var(--gold);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- Alternating feature blocks ---------- */
+  .feature{display:flex;gap:56px;align-items:center;}
+  .feature.reverse{flex-direction:row-reverse;}
+  .feature .txt{flex:1;}
+  .feature .visual{flex:1;}
+  .feature .visual .frame{
+    aspect-ratio:4/3;overflow:hidden;position:relative;border-radius:var(--radius);
+  }
+  .feature .visual img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .feature .visual:hover img{transform:scale(1.05);}
+  @media (max-width:800px){
+    .feature,.feature.reverse{flex-direction:column;}
+  }
+
+  /* placeholder art blocks (no real photo available) */
+  .art{
+    width:100%;height:100%;position:relative;
+    background:linear-gradient(150deg,var(--navy) 0%,#123a82 55%,var(--navy-deep) 100%);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .art::before{
+    content:'';position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(circle at 20% 20%,rgba(199,160,75,.35),transparent 45%),
+                      radial-gradient(circle at 80% 75%,rgba(199,160,75,.22),transparent 50%);
+  }
+  .art svg{position:relative;width:34%;height:34%;stroke:var(--gold-soft);fill:none;stroke-width:1.2;opacity:.9;}
+
+  /* ---------- Bazaar / grid energetic sections ---------- */
+  .booth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-top:32px;background:#ECECEC;}
+  .booth{background:var(--white);padding:22px 18px;min-height:110px;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+  .booth .n{font-family:'Poppins',sans-serif;color:var(--gold);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;}
+  .booth .t{font-family:'Poppins',sans-serif;color:var(--navy);font-weight:600;font-size:.95rem;}
+
+  /* ---------- Quote / interlude with real photo ---------- */
+  .verse{
+    position:relative;min-height:64vh;display:flex;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;
+  }
+  .verse img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);}
+  .verse-content{position:relative;color:var(--white);max-width:760px;padding:0 var(--pad);}
+  .verse-content .eyebrow{color:var(--gold-soft);}
+  .verse-content blockquote{
+    margin:20px 0 0;font-family:'Poppins',sans-serif;font-weight:500;font-size:clamp(1.3rem,2.6vw,1.9rem);
+    line-height:1.5;
+  }
+  .verse-content cite{display:block;margin-top:18px;font-style:normal;color:var(--gold-soft);font-size:.92rem;font-family:'Inter',sans-serif;}
+
+  /* ---------- Head Prefect ---------- */
+  .prefect{display:flex;gap:56px;align-items:center;background:var(--bg-soft);padding:56px;border-radius:var(--radius);}
+  .prefect .frame{aspect-ratio:1/1;width:280px;flex-shrink:0;border-radius:var(--radius);overflow:hidden;}
+  blockquote.pull{
+    border-left:3px solid var(--gold);padding-left:22px;margin:22px 0 0;
+    font-family:'Poppins',sans-serif;font-style:italic;color:var(--navy);font-size:1.15rem;font-weight:500;
+  }
+  @media (max-width:760px){
+    .prefect{flex-direction:column;padding:32px;}
+    .prefect .frame{width:100%;}
+  }
+
+  /* ---------- Badge pinning (signature section) ---------- */
+  .pinning{position:relative;min-height:86vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--navy-deep);}
+  .pinning img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8;}
+  .pinning::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(0deg,rgba(8,31,73,.96) 5%,rgba(8,31,73,.35) 55%,rgba(8,31,73,.15) 100%);
+  }
+  .pinning-content{position:relative;color:var(--white);padding:0 var(--pad) 72px;max-width:820px;margin:0 auto;width:100%;}
+  .pinning .divider-gold{margin:22px auto 0;}
+  .pinning h2{color:var(--white);font-size:clamp(2rem,4.2vw,3rem);margin-top:10px;}
+  .pinning p.body-text{color:rgba(255,255,255,.88);max-width:640px;margin-top:22px;font-size:1.02rem;}
+
+  /* ---------- Gallery ---------- */
+  .gallery-cats{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 34px;}
+  .cat-btn{
+    padding:9px 18px;border:1px solid #DADFE7;background:var(--white);font-size:.82rem;font-weight:500;
+    cursor:pointer;color:var(--text-muted);transition:.2s;font-family:'Inter',sans-serif;
+  }
+  .cat-btn.active,.cat-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+  .masonry{column-count:3;column-gap:14px;}
+  .masonry .item{break-inside:avoid;margin-bottom:14px;position:relative;overflow:hidden;cursor:pointer;}
+  .masonry .item img{width:100%;display:block;transition:transform .5s ease;}
+  .masonry .item:hover img{transform:scale(1.06);}
+  .masonry .item .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:14px 16px;
+    background:linear-gradient(0deg,rgba(11,46,107,.85),transparent);color:#fff;font-size:.78rem;font-weight:500;
+    opacity:0;transition:.25s;
+  }
+  .masonry .item:hover .cap{opacity:1;}
+  @media (max-width:760px){.masonry{column-count:2;}}
+  @media (max-width:480px){.masonry{column-count:1;}}
+
+  .lightbox{
+    position:fixed;inset:0;background:rgba(8,31,73,.94);z-index:2000;
+    display:none;align-items:center;justify-content:center;padding:40px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:90vw;max-height:82vh;object-fit:contain;}
+  .lightbox-close{position:absolute;top:26px;right:32px;color:#fff;font-size:2rem;cursor:pointer;background:none;border:none;line-height:1;}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;max-width:640px;margin:40px auto 0;padding-left:34px;}
+  .timeline::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:#E3E7EE;}
+  .t-item{position:relative;padding-bottom:38px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:'';position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;
+    background:var(--white);border:3px solid var(--gold);
+  }
+  .t-item.milestone::before{background:var(--gold);width:16px;height:16px;left:-35px;}
+  .t-item .date{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .t-item h4{margin-top:4px;font-size:1.05rem;}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid #ECECEC;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:20px 0;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;font-family:'Poppins',sans-serif;
+    font-weight:500;font-size:1rem;color:var(--navy);
+  }
+  .faq-q .plus{font-size:1.3rem;color:var(--gold);transition:transform .25s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .faq-a p{padding:0 0 20px;color:var(--text-muted);max-width:600px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.8);padding:64px var(--pad) 28px;margin-top:0;}
+  .footer-grid{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .footer-grid h4{color:var(--white);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;}
+  .footer-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .footer-grid a{font-size:.9rem;color:rgba(255,255,255,.72);}
+  .footer-grid a:hover{color:var(--gold-soft);}
+  .footer-brand{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .footer-brand .crest{width:38px;height:38px;}
+  .social{display:flex;gap:14px;margin-top:16px;}
+  .social a{width:34px;height:34px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;}
+  .social a:hover{border-color:var(--gold);color:var(--gold-soft);}
+  .footer-bottom{max-width:var(--max);margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header id="site-header">
+  <div class="nav-inner">
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 3 L43 11 V23 C43 34 35 42 24 45 C13 42 5 34 5 23 V11 Z" fill="#0B2E6B" stroke="#C7A04B" stroke-width="1.4"/>
+        <path d="M24 12 L24 34 M15 20 L33 20" stroke="#C7A04B" stroke-width="1.6"/>
+        <circle cx="24" cy="20" r="4.2" stroke="#C7A04B" stroke-width="1.4"/>
+      </svg>
+      <div class="brand-text">ACS (Independent)<span>Discovery Camp 2026</span></div>
+    </div>
+    <nav class="primary-nav">
+      <a href="#overview">About</a>
+      <a href="#overview">Discovery Camp</a>
+      <a href="#rsp">Programme</a>
+      <a href="#head-prefect">Student Leadership</a>
+      <a href="#clubs">CCAs</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">Contact</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#overview">About</a>
+  <a href="#overview">Discovery Camp</a>
+  <a href="#rsp">Programme</a>
+  <a href="#head-prefect">Student Leadership</a>
+  <a href="#clubs">CCAs</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#faq">Contact</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div class="breadcrumb">Home <span>/</span> Discovery Camp <span>/</span> Year 1 <span>/</span> 2026</div>
+    <h1>Year 1 Non-Residential<br>Discovery Camp</h1>
+    <div class="hero-subtitle">1 January – 8 January</div>
+    <p class="hero-tagline">Eight days of discovery, friendships, leadership and belonging.</p>
+  </div>
+</section>
+
+<!-- ===================== LAYOUT WITH SIDEBAR ===================== -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-title">On this page</div>
+    <ul>
+      <li><a href="#overview" class="side-link">Overview</a></li>
+      <li><a href="#year-theme" class="side-link">Year Theme</a></li>
+      <li><a href="#highlights" class="side-link">Programme Highlights</a></li>
+      <li><a href="#tours" class="side-link">School Tours</a></li>
+      <li><a href="#arts" class="side-link">Performing Arts Showcase</a></li>
+      <li><a href="#sports-bazaar" class="side-link">Sports Bazaar</a></li>
+      <li><a href="#sports-trials" class="side-link">Sports CCA Trials</a></li>
+      <li><a href="#clubs" class="side-link">Clubs &amp; Societies Bazaar</a></li>
+      <li><a href="#house-games" class="side-link">House Games</a></li>
+      <li><a href="#rsp" class="side-link">Regional Studies Programme</a></li>
+      <li><a href="#mep" class="side-link">Music Elective Programme</a></li>
+      <li><a href="#head-prefect" class="side-link">Head Prefect's Address</a></li>
+      <li><a href="#cheers" class="side-link">School Cheers</a></li>
+      <li><a href="#pinning" class="side-link">Badge Pinning Ceremony</a></li>
+      <li><a href="#gallery" class="side-link">Gallery</a></li>
+      <li><a href="#faq" class="side-link">FAQ</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-col">
+
+    <!-- OVERVIEW -->
+    <section class="section reveal" id="overview">
+      <div class="eyebrow">Overview</div>
+      <h2>Where every ACSian journey begins</h2>
+      <div class="body-text">
+        <p>The Year 1 Non-Residential Discovery Camp marks the beginning of every student's journey at ACS (Independent). Across eight days, Year 1 students step beyond the classroom to build new friendships, learn the school's traditions, and discover the breadth of opportunities that await them.</p>
+        <p>From exploring the campus with senior student guides to trying their hand at a new sport or society, Discovery Camp is designed to develop school spirit and a genuine sense of belonging — preparing every student for the years of Year 1 life ahead.</p>
+      </div>
+    </section>
+
+    <!-- YEAR THEME VERSE -->
+    <section class="verse reveal" id="year-theme">
+      <img src="assets/year-theme-verse.jpg" alt="Aerial view of the ACS (Independent) campus with the year theme verse">
+      <div class="verse-content">
+        <div class="eyebrow">Year Theme 2026</div>
+        <blockquote>"In the same way, let your light shine before others, that they may see your good deeds and glorify your Father in heaven."</blockquote>
+        <cite>Matthew 5:16</cite>
+      </div>
+    </section>
+
+    <!-- PROGRAMME HIGHLIGHTS -->
+    <section class="section reveal" id="highlights">
+      <div class="eyebrow">Programme Highlights</div>
+      <h2>Eight days, many first steps</h2>
+      <p class="lede">A week built around discovery, community and character</p>
+      <div class="body-text">
+        <p>Each day of camp introduces students to a different facet of school life — from heritage and academics to sport, the arts and service. Programme Highlights below walk through the key moments students experience on their way to becoming part of the ACS family.</p>
+      </div>
+    </section>
+
+    <!-- SCHOOL TOURS -->
+    <section class="section reveal" id="tours">
+      <div class="feature">
+        <div class="txt">
+          <div class="eyebrow">Day 1–2</div>
+          <h2>School Tours</h2>
+          <p class="lede">Led by Student Prefects and ACSplores</p>
+          <div class="body-text">
+            <p>Guided by Student Prefects and members of ACSplores, Year 1 students explore the academic blocks, heritage spaces, sports facilities, innovation spaces and student amenities that make up the ACS(I) campus.</p>
+            <p>Along the way, the tour introduces new students to the rich history and culture of ACS(I) — from its Methodist heritage to the traditions that shape daily school life.</p>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="frame"><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/><path d="M50 16 L50 30 M50 70 L50 84 M16 50 L30 50 M70 50 L84 50"/><circle cx="50" cy="50" r="4" fill="#E4D2A6" stroke="none"/></svg></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFORMING ARTS -->
+    <section class="section reveal" id="arts">
+      <div class="feature reverse">
+        <div class="txt">
+          <div class="eyebrow">Performing Arts Showcase</div>
+          <h2>The vibrancy of school life, on stage</h2>
+          <div class="body-text">
+            <p>Students experience performances by the school's Performing Arts CCAs, offered as a window into the vibrancy and diversity of life beyond the classroom.</p>
+          </div>
+          <ul class="plain">
+            <li>Choir</li>
+            <li>Concert Band</li>
+            <li>Guitar Ensemble</li>
+            <li>Dance</li>
+            <li>Drama</li>
+            <li>Chinese Orchestra</li>
+            <li>String Ensemble</li>
+          </ul>
+          <div class="body-text"><p>The showcase encourages every student to discover where their own artistic interests might lie.</p></div>
+        </div>
+        <div class="visual">
+          <div class="frame"><div class="art"><svg viewBox="0 0 100 100"><path d="M30 70 Q30 40 55 30 Q45 50 60 55"/><circle cx="30" cy="72" r="6"/><circle cx="60" cy="58" r="6"/></svg></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPORTS BAZAAR -->
+    <section class="section reveal" id="sports-bazaar">
+      <div class="eyebrow">Sports Bazaar</div>
+      <h2>A festival of every Sports CCA</h2>
+      <div class="body-text">
+        <p>The Sports Bazaar turns the field into a festival. Students move between interactive booths and live demonstrations, meeting members from every Sports CCA the school has to offer.</p>
+      </div>
+      <div class="booth-grid">
+        <div class="booth"><div class="n">Booth 01</div><div class="t">Track &amp; Field</div></div>
+        <div class="booth"><div class="n">Booth 02</div><div class="t">Swimming</div></div>
+        <div class="booth"><div class="n">Booth 03</div><div class="t">Basketball</div></div>
+        <div class="booth"><div class="n">Booth 04</div><div class="t">Football</div></div>
+        <div class="booth"><div class="n">Booth 05</div><div class="t">Badminton</div></div>
+        <div class="booth"><div class="n">Booth 06</div><div class="t">Rugby</div></div>
+        <div class="booth"><div class="n">Booth 07</div><div class="t">Sailing</div></div>
+        <div class="booth"><div class="n">Booth 08</div><div class="t">Table Tennis</div></div>
+      </div>
+    </section>
+
+    <!-- SPORTS CCA TRIALS -->
+    <section class="section reveal" id="sports-trials">
+      <div class="feature">
+        <div class="txt">
+          <div class="eyebrow">Sports CCA Trials</div>
+          <h2>Finding the right sport</h2>
+          <div class="body-text">
+            <p>Beyond watching, students take part in hands-on trial sessions conducted by coaches and senior student athletes.</p>
+            <p>The aim is simple: help every student discover a sport that genuinely suits their interests and abilities, setting them up for a fulfilling co-curricular journey ahead.</p>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="frame"><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><path d="M20 50 H80 M50 20 V80"/></svg></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLUBS & SOCIETIES -->
+    <section class="section reveal" id="clubs">
+      <div class="eyebrow">Clubs &amp; Societies Bazaar</div>
+      <h2>Creativity, innovation and leadership</h2>
+      <div class="body-text">
+        <p>Through exhibition booths and interactive activities, students explore the wide variety of Clubs and Societies on offer — each one an avenue for creativity, innovation and leadership.</p>
+      </div>
+      <div class="booth-grid">
+        <div class="booth"><div class="n">Society</div><div class="t">Robotics</div></div>
+        <div class="booth"><div class="n">Society</div><div class="t">Debate</div></div>
+        <div class="booth"><div class="n">Society</div><div class="t">Infocomm</div></div>
+        <div class="booth"><div class="n">Society</div><div class="t">Photography</div></div>
+        <div class="booth"><div class="n">Society</div><div class="t">Environmental Club</div></div>
+        <div class="booth"><div class="n">Society</div><div class="t">Entrepreneurship</div></div>
+      </div>
+    </section>
+
+    <!-- HOUSE GAMES (real photo) -->
+    <section class="section reveal" id="house-games">
+      <div class="feature reverse">
+        <div class="txt">
+          <div class="eyebrow">House Games</div>
+          <h2>Teamwork, spirit and healthy competition</h2>
+          <div class="body-text">
+            <p>Students are introduced to the House system through a series of friendly inter-house games, designed to build teamwork, sportsmanship and school spirit from day one.</p>
+            <p>Simple, hands-on challenges bring Houses together in healthy competition — an early taste of the camaraderie students will carry through their years at ACS(I).</p>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="frame"><img src="assets/house-games.jpg" alt="Students playing an inter-house cup game as part of House Games"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSP (with real "the talk" photo) -->
+    <section class="section reveal" id="rsp">
+      <div class="feature">
+        <div class="txt">
+          <div class="eyebrow">Regional Studies Programme</div>
+          <h2>Understanding Southeast Asia</h2>
+          <div class="body-text">
+            <p>The Regional Studies Programme (RSP) is a prestigious six-year scholarship programme offered in selected schools, including ACS(I). Students study Malay (Special Programme) as a third language and take part in the Understanding Southeast Asia (USEA) enrichment curriculum.</p>
+            <p>Through seminars, cultural camps, research projects and overseas immersion opportunities, RSP students develop a deeper appreciation of Southeast Asian cultures, languages and regional affairs — nurturing globally aware students who can engage meaningfully with the region.</p>
+          </div>
+          <ul class="plain">
+            <li>Malay (Special Programme)</li>
+            <li>Understanding Southeast Asia (USEA)</li>
+            <li>Cultural camps</li>
+            <li>Overseas immersion</li>
+            <li>Regional awareness</li>
+          </ul>
+        </div>
+        <div class="visual">
+          <div class="frame"><img src="assets/the-talk.jpg" alt="Students attending a talk introducing the Regional Studies Programme"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEP -->
+    <section class="section reveal" id="mep">
+      <div class="feature reverse">
+        <div class="txt">
+          <div class="eyebrow">Music Elective Programme</div>
+          <h2>An enriched path for musicians</h2>
+          <div class="body-text">
+            <p>Students with a strong musical interest can pursue the Music Elective Programme (MEP) — an enriched curriculum spanning music appreciation, composition, performance and music history.</p>
+            <p>MEP students continue to grow their artistic talents alongside their academic studies, supported by dedicated instructors and performance opportunities throughout the year.</p>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="frame"><div class="art"><svg viewBox="0 0 100 100"><path d="M35 65 V25 L70 18 V58"/><circle cx="30" cy="68" r="7"/><circle cx="65" cy="61" r="7"/></svg></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEAD PREFECT ADDRESS -->
+    <section class="section reveal" id="head-prefect">
+      <div class="eyebrow">Head Prefect's Address</div>
+      <h2 style="margin-top:6px;">A welcome from student leadership</h2>
+      <div class="prefect" style="margin-top:36px;">
+        <div class="frame"><div class="art"><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="16"/><path d="M22 82 C22 60 78 60 78 82"/></svg></div></div>
+        <div>
+          <div class="body-text">
+            <p>Each cohort of Year 1 students is welcomed by the Head Prefect, who speaks on leadership, resilience and the school's values — encouraging every new student to make the most of the opportunities ahead of them.</p>
+          </div>
+          <blockquote class="pull">"You are now part of a family that has stood for excellence, service and leadership for generations. Discovery Camp is only the beginning — make it count."</blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHOOL CHEERS -->
+    <section class="section reveal" id="cheers">
+      <div class="feature">
+        <div class="txt">
+          <div class="eyebrow">School Cheers</div>
+          <h2>Learning the sounds of ACS(I)</h2>
+          <div class="body-text">
+            <p>In one of the most energetic moments of camp, students learn the school's cheers, traditions and chants — the sounds and rituals that carry ACS(I) spirit from one generation of students to the next.</p>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="frame"><div class="art"><svg viewBox="0 0 100 100"><path d="M30 70 L40 30 L50 55 L60 20 L70 70"/></svg></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===================== BADGE PINNING (SIGNATURE) ===================== -->
+<section class="pinning reveal" id="pinning">
+  <img src="assets/amphitheatre-assembly.jpg" alt="Year 1 students gathered across the school's amphitheatre for the Badge Pinning Ceremony">
+  <div class="pinning-content">
+    <div class="eyebrow">8 January</div>
+    <div class="divider-gold"></div>
+    <h2>Badge Pinning Ceremony</h2>
+    <p class="body-text">The Discovery Camp concludes with the Badge Pinning Ceremony, where Year 1 students officially receive their ACS(I) badge in the presence of parents, teachers and senior student leaders. This meaningful tradition symbolises their official induction into the ACS family, and marks the beginning of a journey of excellence, service and leadership.</p>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="section" id="gallery" style="padding-top:80px;">
+  <div class="container">
+    <div class="eyebrow">Gallery</div>
+    <h2>Moments from Discovery Camp</h2>
+    <div class="gallery-cats" id="galleryCats">
+      <button class="cat-btn active" data-cat="all">All</button>
+      <button class="cat-btn" data-cat="tours">School Tours</button>
+      <button class="cat-btn" data-cat="arts">Performing Arts</button>
+      <button class="cat-btn" data-cat="sports">Sports Bazaar</button>
+      <button class="cat-btn" data-cat="house">House Games</button>
+      <button class="cat-btn" data-cat="talks">Programme Talks</button>
+      <button class="cat-btn" data-cat="pinning">Badge Pinning</button>
+    </div>
+    <div class="masonry" id="masonry">
+      <div class="item" data-cat="house"><img src="assets/house-games.jpg" alt="House Games — rubber band cup challenge"><div class="cap">House Games</div></div>
+      <div class="item" data-cat="talks"><img src="assets/the-talk.jpg" alt="Programme talk in the school hall"><div class="cap">Programme Talks</div></div>
+      <div class="item" data-cat="pinning"><img src="assets/amphitheatre-assembly.jpg" alt="Students gathered for Badge Pinning Ceremony"><div class="cap">Badge Pinning Ceremony</div></div>
+      <div class="item" data-cat="tours"><img src="assets/year-theme-verse.jpg" alt="Aerial view of the ACS (Independent) campus"><div class="cap">Campus &amp; Heritage</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="eyebrow" style="text-align:center;">Camp Itinerary</div>
+    <h2 style="text-align:center;">Eight Days at a Glance</h2>
+    <div class="timeline">
+      <div class="t-item milestone"><div class="date">1 January</div><h4>Welcome &amp; Orientation</h4></div>
+      <div class="t-item"><div class="date">Day 2</div><h4>School Tours</h4></div>
+      <div class="t-item"><div class="date">Day 3</div><h4>Performing Arts Showcase</h4></div>
+      <div class="t-item"><div class="date">Day 4</div><h4>Sports Bazaar</h4></div>
+      <div class="t-item"><div class="date">Day 4</div><h4>Sports CCA Trials</h4></div>
+      <div class="t-item"><div class="date">Day 5</div><h4>Clubs &amp; Societies Bazaar</h4></div>
+      <div class="t-item"><div class="date">Day 5</div><h4>House Games</h4></div>
+      <div class="t-item"><div class="date">Day 6</div><h4>RSP &amp; MEP Talks</h4></div>
+      <div class="t-item"><div class="date">Day 7</div><h4>Head Prefect's Address</h4></div>
+      <div class="t-item"><div class="date">Day 7</div><h4>School Cheers</h4></div>
+      <div class="t-item milestone"><div class="date">8 January</div><h4>Badge Pinning Ceremony</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="eyebrow">FAQ</div>
+    <h2>Common Questions</h2>
+    <div style="max-width:680px;margin-top:24px;">
+      <div class="faq-item">
+        <button class="faq-q">What should students bring each day? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Students should bring their school uniform or PE attire as indicated for the day, a water bottle, sun protection and a light snack. Full daily packing lists are shared with parents ahead of camp.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What are the daily timings? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Camp runs on regular school hours each day from 1 to 8 January, with students dismissed in the afternoon. Exact timings are communicated in the official camp circular.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can parents attend the Badge Pinning Ceremony? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. Parents, teachers and senior student leaders are warmly invited to attend the Badge Pinning Ceremony on 8 January, which marks the close of Discovery Camp.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Who can I contact for more information? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Please reach out to the Year 1 Level Coordination team via the school's general office for any queries about Discovery Camp.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">
+        <svg class="crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 3 L43 11 V23 C43 34 35 42 24 45 C13 42 5 34 5 23 V11 Z" fill="#081F49" stroke="#C7A04B" stroke-width="1.4"/>
+          <path d="M24 12 L24 34 M15 20 L33 20" stroke="#C7A04B" stroke-width="1.6"/>
+          <circle cx="24" cy="20" r="4.2" stroke="#C7A04B" stroke-width="1.4"/>
+        </svg>
+        <div class="brand-text" style="color:#fff;">ACS (Independent)</div>
+      </div>
+      <p style="font-size:.88rem;color:rgba(255,255,255,.65);max-width:280px;">121 Dover Road, Singapore 139650 — nurturing every boy to be the best he can be, for God and for man.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#overview">About</a></li>
+        <li><a href="#rsp">Programme</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">General Office</a></li>
+        <li><a href="#">Year 1 Coordination</a></li>
+        <li><a href="#">Directions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <div class="social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Facebook">FB</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Anglo-Chinese School (Independent). All rights reserved.</span>
+    <span>Year 1 Non-Residential Discovery Camp</span>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+  // Scroll progress bar
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+    document.getElementById('site-header').classList.toggle('scrolled', h.scrollTop > 10);
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Sidebar active link tracking
+  const sideLinks = document.querySelectorAll('.side-link');
+  const sectionEls = Array.from(sideLinks).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const sideIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = '#' + e.target.id;
+        sideLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sectionEls.forEach(s => sideIO.observe(s));
+
+  // Gallery filter
+  const catBtns = document.querySelectorAll('.cat-btn');
+  const items = document.querySelectorAll('.masonry .item');
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      items.forEach(it => {
+        it.style.display = (cat === 'all' || it.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  items.forEach(it => {
+    it.addEventListener('click', () => {
+      lightboxImg.src = it.querySelector('img').src;
+      lightboxImg.alt = it.querySelector('img').alt;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+      if (!isOpen) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+</script>
+
+</body>
+</html>
